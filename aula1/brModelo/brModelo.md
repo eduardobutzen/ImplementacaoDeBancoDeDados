@@ -26,7 +26,7 @@
 ![alt text](image-2.png)
 
 ### Modelo lógico:
-![alt text](image-3.png)
+![alt text](image-4.png)
 
 ### Modelo físico:
 
@@ -52,3 +52,8 @@ ALTER TABLE Departameto ADD CONSTRAINT FK_Departameto_2
     REFERENCES Funcionario (CPF)
     ON DELETE CASCADE;
 ```
+
+
+# Modelo COMPLETO:
+
+![alt text](image-3.png)
