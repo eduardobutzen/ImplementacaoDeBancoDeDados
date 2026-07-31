@@ -25,11 +25,14 @@
 
  ### Conceitos:
 
- - Atributo composto (contém mais de um item)
-    - Ex: Endereço
+- Atributo composto (contém mais de um item)
+    - Exemplo: Endereço
 - Atributo Multivalorado(Um usuário pode conter um ou mais desse atributo)
-    - Ex: Telefone     
+    - Exemplo: Telefone     
+- Atributo monovalorado (Possui apenas um valor para cada registro)
+    - Exemplo: data de nascimento de um aluno.
 
 - Cardinalidade Min-Max:
     - Define os limites mínimo e máximo de vezes que uma entidade pode se ligar a outra em um banco de dados.     
 
+- Sempre que o relacionamento for N..N, o relacionamento cria uma __entidade__.
