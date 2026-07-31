@@ -56,4 +56,5 @@ ALTER TABLE Departameto ADD CONSTRAINT FK_Departameto_2
 
 # Modelo COMPLETO:
 
-![alt text](image-3.png)
+![alt text](image-5.png)
+
