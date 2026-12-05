@@ -12,15 +12,15 @@ Trabalho Extensionista da disciplina de Implementação de Banco de Dados (UFN).
 
 | # | Melhoria | O que foi feito | Aula |
 |---|----------|-----------------|------|
-| 1 | Integridade | 3 restrições `CHECK` (status do item, mês da revista, senha BCrypt) e chave primária nas 2 tabelas de junção | 08 |
-| 2 | Trigger | `trg_item_acervo_historico` grava em `historico_item` cada mudança de status ou localização | 07 |
-| 3 | Procedure com transação | `sp_cadastrar_livro` grava item, livro e autor: ou tudo, ou nada | 05 e 06 |
+| 1 | Integridade | Uma `CHECK` (`ck_status`): o status só aceita Ativo, Inativo ou Restauração | 08 |
+| 2 | Trigger | `trg_historico_status` grava em `historico_status` o status antigo e o novo a cada mudança | 07 |
+| 3 | Procedure com transação | `sp_cadastrar_livro` grava em `item_acervo` e `livro`: ou tudo, ou nada | 05 e 06 |
 | 4 | View e acesso | `vw_catalogo_publico` sem notas internas e o usuário `museu_portal`, que só lê essa view | 09 e 11 |
 
-Resultado: 12 de 12 casos de teste com o resultado esperado. As 3 tentativas de acesso indevido do usuário restrito foram negadas.
+Resultado: as 4 melhorias funcionaram. O status inválido é rejeitado, o histórico é gravado, o cadastro com erro é desfeito e o acesso à tabela é negado ao usuário restrito.
 
 ## Antes de entregar
 
-- [ ] Preencher o nome e os dados do(a) colega no `.tex` e nos slides 1 e 12.
+- [ ] Preencher o curso e o e-mail de Vitor Dorneles no `.tex`.
 - [ ] Preencher os ORCIDs no `.tex`.
 - [ ] Revisar a declaração de uso de IA no `.tex` para que descreva o uso real.
