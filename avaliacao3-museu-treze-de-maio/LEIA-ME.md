@@ -4,7 +4,7 @@ Trabalho Extensionista da disciplina de Implementação de Banco de Dados (UFN).
 
 | Entrega | Onde está |
 |---------|-----------|
-| 1. Scripts SQL com testes | `Entrega1_SQL/`: comece pelo `LEIA-ME.md`. A saída de uma execução completa está em `resultado_execucao.txt`. |
+| 1. Script SQL com testes | `Entrega1_SQL/melhorias_museu_treze_de_maio.sql`: um único arquivo com tudo. Rode `criar_banco.sql` e `popular_banco.sql` antes; as instruções estão no topo do arquivo. |
 | 2. Pitch | `Entrega2_Pitch/LEIA-ME.md`: link dos slides, divisão de falas e tempos |
 | 3. Resumo expandido (SEPE) | `Entrega3_Resumo_SEPE/`: envie `resumo_expandido_sepe.tex` e `sepe_cabecalho.png` ao Overleaf. `resumo_expandido_sepe_previa.pdf` é como ele fica compilado. |
 

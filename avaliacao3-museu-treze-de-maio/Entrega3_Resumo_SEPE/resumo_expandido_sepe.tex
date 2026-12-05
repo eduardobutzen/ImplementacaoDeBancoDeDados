@@ -1,7 +1,13 @@
 % =====================================================================
 % XXX SEPE 2026 — Resumo Expandido (Universidade Franciscana)
-% Formatação conforme o modelo oficial "XXX_SEPE_2026_Resumo_Expandido"
-% (Normas para Publicação > Resumo, no site do evento).
+% Segue o modelo oficial XXX_SEPE_2026_Resumo_Expandido.docx:
+%   * página Carta, margens de 2,5 cm, banner do SEPE no cabeçalho
+%   * Times New Roman 12, texto justificado, espaçamento simples
+%   * blocos 1. IDENTIFICAÇÃO, 2. ESTRUTURA e 3. ELEMENTOS PÓS-TEXTUAIS
+%     em negrito com destaque amarelo, como no modelo
+%   * título em negrito e centralizado (máx. 150 caracteres)
+%   * limites de caracteres de cada seção indicados abaixo
+%   * sem notas de rodapé, figuras, gráficos, tabelas ou quadros
 %
 % COMO USAR NO OVERLEAF
 %   1. New Project > Blank Project.
@@ -9,91 +15,78 @@
 %   3. Apague o conteúdo de main.tex e cole este arquivo inteiro.
 %   4. Compilador: pdfLaTeX (padrão).
 %
-% Normas aplicadas:
-%   * cabeçalho com o banner do XXX SEPE em todas as páginas (como no modelo)
-%   * Times New Roman 12, espaçamento simples, texto justificado
-%   * margens: superior 2 cm; inferior, esquerda e direita 2,5 cm
-%   * título em negrito e centralizado (máximo de 150 caracteres)
-%   * seções INTRODUÇÃO, METODOLOGIA, RESULTADOS E DISCUSSÃO e CONCLUSÕES
-%     em negrito e maiúsculas; parágrafos sem recuo, como no modelo
-%   * sem notas de rodapé, figuras, gráficos, tabelas ou quadros
-%   * limites de caracteres (com espaços) indicados em cada seção
-%   * 3 a 5 palavras-chave em ordem alfabética, ausentes do título
-%   * até 10 referências (ABNT NBR 6023), citações NBR 10520
-%   * resumo expandido com 2 a 3 páginas
-%
-% ANTES DE ENTREGAR: preencha os campos entre colchetes [ ... ] (dados
-% do(a) colega e ORCIDs) e revise a declaração de uso de IA.
+% ANTES DE ENTREGAR: preencha os campos entre colchetes [ ... ] e revise
+% a declaração de uso de IA.
 % =====================================================================
-\documentclass[12pt,a4paper]{article}
+\documentclass[12pt,letterpaper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazilian]{babel}
-\usepackage{mathptmx}                       % fonte Times
+\usepackage{mathptmx}                       % Times New Roman
 \usepackage{graphicx}
-\usepackage[top=2cm,bottom=2.5cm,left=2.5cm,right=2.5cm,
+\usepackage{xcolor}
+% margens do modelo: 2,5 cm; cabeçalho a 0,75 cm do topo
+\usepackage[letterpaper,left=2.5cm,right=2.5cm,bottom=2.5cm,top=0.75cm,
             includehead,headheight=2.55cm,headsep=0.5cm]{geometry}
-\PassOptionsToPackage{hyphens}{url}         % permite quebrar URLs nos hífens
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
-\urlstyle{same}                             % URLs também em Times
+\urlstyle{same}
 
-% cabeçalho: banner do evento centralizado em todas as páginas
+% cabeçalho com o banner do evento em todas as páginas
 \makeatletter
 \def\ps@sepe{%
   \def\@oddhead{\hfil\includegraphics[width=14.2cm]{sepe_cabecalho.png}\hfil}%
   \let\@evenhead\@oddhead
   \def\@oddfoot{}\let\@evenfoot\@oddfoot}
-% títulos de seção: Times 12, negrito, sem numeração
-\renewcommand\section{\@startsection{section}{1}{0pt}{12pt}{6pt}{\normalfont\normalsize\bfseries}}
 \makeatother
 \pagestyle{sepe}
 
-% parágrafos sem recuo e com espaço entre eles, como no modelo
+% parágrafos como no modelo: justificados, sem recuo, espaço depois
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{10pt}
+
+% "1. IDENTIFICAÇÃO", "2. ESTRUTURA"...: negrito com destaque amarelo
+\newcommand{\bloco}[1]{\par{\setlength{\fboxsep}{1pt}\colorbox{yellow}{\textbf{#1}}}\par}
+% "INTRODUÇÃO", "METODOLOGIA"...: negrito
+\newcommand{\secao}[1]{\par\textbf{#1}\par}
 
 \begin{document}
 
-% ---------------------------------------------------------------------
-% 1. IDENTIFICAÇÃO
 % Título: máximo de 150 caracteres com espaços (este tem 101)
-% ---------------------------------------------------------------------
 \begin{center}
 \textbf{Melhorias de integridade, segurança e consistência no banco de dados do acervo do Museu Treze de Maio}
-
-\vspace{12pt}
-
-Eduardo Butzen$^{1}$, [Nome Completo do(a) Colega]$^{2}$, Herysson Rodrigues Figueiredo$^{3}$
 \end{center}
 
-{\small
+% =====================================================================
+\bloco{1. IDENTIFICAÇÃO}
+% =====================================================================
+
+\textbf{Autores:} Eduardo Butzen$^{1}$, [Nome Completo do(a) Colega]$^{2}$, Herysson Rodrigues Figueiredo$^{3}$
+
+\textbf{Dados:}\\
 $^{1}$Universidade Franciscana (UFN), Curso de Ciência da Computação, Santa Maria, RS, Brasil. E-mail: eduardo.butzen@ufn.edu.br. ORCID: [0000-0000-0000-0000]\\
 $^{2}$Universidade Franciscana (UFN), Curso de [Nome do Curso], Santa Maria, RS, Brasil. E-mail: [e-mail@ufn.edu.br]. ORCID: [0000-0000-0000-0000]\\
 $^{3}$Universidade Franciscana (UFN), Área de Ciências Tecnológicas, Santa Maria, RS, Brasil. E-mail: herysson.figueiredo@ufn.edu.br. ORCID: [0000-0000-0000-0000]
-}
 
-% ---------------------------------------------------------------------
-% 2. ESTRUTURA
+% =====================================================================
+\bloco{2. ESTRUTURA}
+% =====================================================================
+
 % INTRODUÇÃO — 500 a 1.000 caracteres com espaços
-% ---------------------------------------------------------------------
-\section*{INTRODUÇÃO}
+\secao{INTRODUÇÃO}
 % <INTRODUCAO>
 O Museu Treze de Maio, em Santa Maria/RS, dedicado à memória da população negra local, utiliza um sistema web para catalogar seu acervo de livros, revistas e jornais, cujos dados são armazenados em um banco MySQL gerado pelo framework Hibernate. Nesse modelo, as regras de negócio são verificadas apenas pela aplicação, de modo que inserções diretas, importações ou falhas parciais podem gravar dados inconsistentes e comprometer a confiabilidade das informações sobre o patrimônio. Segundo Elmasri e Navathe (2018), restrições declaradas no próprio esquema são a forma mais segura de garantir a integridade, pois independem dos programas que acessam o banco. Este trabalho, desenvolvido como atividade extensionista da disciplina de Implementação de Banco de Dados, teve como objetivo analisar o banco do sistema e implementar e validar quatro melhorias simples de integridade, rastreabilidade, consistência e segurança.
 % </INTRODUCAO>
 
-% ---------------------------------------------------------------------
 % METODOLOGIA — 500 a 1.000 caracteres com espaços
-% ---------------------------------------------------------------------
-\section*{METODOLOGIA}
+\secao{METODOLOGIA}
 % <METODOLOGIA>
-O trabalho seguiu três etapas. Na primeira, o banco foi recriado em uma cópia local (MySQL 8.4) com os scripts de criação e carga fornecidos, contendo 1.000 itens, e analisado por meio de consultas ao catálogo do SGBD e aos dados, em comparação com o dicionário de dados do sistema. Na segunda, foram escolhidas quatro melhorias de baixo impacto para a aplicação, cada uma ligada a um conteúdo da disciplina (FIGUEIREDO, 2026). Na terceira, cada melhoria foi implementada em um script SQL dividido em situação anterior, implementação e situação posterior. Para tornar os testes reproduzíveis, criou-se uma procedure auxiliar que executa cada comando de teste em uma transação, registra se ele foi aceito ou rejeitado e desfaz a operação. As permissões foram testadas com uma conexão do próprio usuário restrito.
+O trabalho seguiu três etapas. Na primeira, o banco foi recriado em uma cópia local (MySQL 8.4) com os scripts de criação e carga fornecidos, contendo 1.000 itens, e analisado por meio de consultas ao catálogo do SGBD e aos dados, em comparação com o dicionário de dados do sistema. Na segunda, foram escolhidas quatro melhorias de baixo impacto para a aplicação, cada uma ligada a um conteúdo da disciplina (FIGUEIREDO, 2026). Na terceira, as melhorias foram implementadas em um único script SQL, no qual cada uma mostra a situação anterior, a implementação e a situação posterior. Para tornar os testes reproduzíveis, criou-se uma procedure auxiliar que executa cada comando de teste em uma transação, registra se ele foi aceito ou rejeitado e desfaz a operação. As permissões foram testadas com uma conexão do próprio usuário restrito.
 % </METODOLOGIA>
 
-% ---------------------------------------------------------------------
 % RESULTADOS E DISCUSSÃO — 3.000 a 4.000 caracteres com espaços
-% ---------------------------------------------------------------------
-\section*{RESULTADOS E DISCUSSÃO}
+\secao{RESULTADOS E DISCUSSÃO}
 % <RESULTADOS>
 A análise mostrou que o banco possuía apenas chaves primárias, estrangeiras e de unicidade, sem restrições de verificação, triggers, views ou procedures; que as duas tabelas associativas, que ligam itens a assuntos e a colaboradores, não tinham chave primária; que 499 itens tinham notas internas legíveis por qualquer usuário com acesso à tabela; e que o servidor possuía apenas o usuário administrador.
 
@@ -106,43 +99,40 @@ A terceira melhoria criou uma procedure que cadastra um livro em três tabelas, 
 A quarta melhoria criou uma view de catálogo público, que exibe apenas os 849 itens com status Ativo, sem a localização física e com as notas somente quando marcadas como públicas, e um usuário com permissão exclusiva de consulta a essa view. A view também reúne em uma única consulta o código e o ano de publicação, que ficam em tabelas diferentes para livros, revistas e jornais. Conectado com esse usuário, o catálogo foi consultado normalmente, enquanto as tentativas de ler a tabela de itens, ler a tabela de usuários e alterar dados foram negadas pelo SGBD. No total, os 12 casos de teste apresentaram o resultado esperado. Como limitação, o histórico identifica a conta de banco que fez a alteração, e não a pessoa conectada à aplicação.
 % </RESULTADOS>
 
-% ---------------------------------------------------------------------
 % CONCLUSÕES — 500 a 1.000 caracteres com espaços
-% ---------------------------------------------------------------------
-\section*{CONCLUSÕES}
+\secao{CONCLUSÕES}
 % <CONCLUSOES>
 As quatro melhorias, simples e de baixo impacto, transferiram para o banco de dados regras que antes dependiam apenas da aplicação, tornando o acervo do Museu Treze de Maio mais íntegro, rastreável e seguro sem exigir alterações no sistema existente. Os testes de antes e depois demonstraram que valores inválidos, cadastros incompletos e acessos indevidos passaram a ser bloqueados, enquanto as operações legítimas continuaram funcionando. Como trabalhos futuros, recomendam-se registrar no histórico o usuário conectado à aplicação, criar perfis de acesso também para a equipe do museu e estender as restrições a outras regras do dicionário de dados.
 % </CONCLUSOES>
 
-\section*{Palavras-chave}
+% 3 a 5 termos, ordem alfabética, inicial maiúscula, ausentes do título
+\secao{Palavras-chave}
 MySQL, Patrimônio cultural, Stored procedures, Transações, Triggers.
 
-\section*{Eixo Temático}
+\secao{Eixo Temático}
 Tecnologia, Inovação e Desenvolvimento Sustentável (TIDS).
 
-% ---------------------------------------------------------------------
-% 3. ELEMENTOS PÓS-TEXTUAIS
-% ---------------------------------------------------------------------
-\section*{AGRADECIMENTOS}
+% =====================================================================
+\bloco{3. ELEMENTOS PÓS-TEXTUAIS}
+% =====================================================================
+
 % opcional — até 50 palavras
+\secao{Agradecimentos}
 Ao Museu Treze de Maio, pela parceria que permitiu aplicar os conteúdos da disciplina a um sistema real de preservação da memória.
 
-\section*{DECLARAÇÃO DE USO DE IA}
 % até 50 palavras — revise para refletir exatamente como a IA foi usada
+\secao{Declaração de uso de IA}
 Foi utilizado o assistente Claude (Anthropic), modelo Claude Opus 5.5, para apoiar a elaboração e a revisão dos scripts SQL, dos testes e do texto. Os autores executaram os scripts, conferiram os resultados e revisaram integralmente o conteúdo, assumindo a responsabilidade por ele.
 
-\section*{REFERÊNCIAS}
 % ABNT NBR 6023 — somente obras citadas (máximo de 10)
-\begingroup
-\raggedright
-
+\secao{Referências}
+{\raggedright
 ELMASRI, R.; NAVATHE, S. B. \textbf{Sistemas de banco de dados}. 7. ed. São Paulo: Pearson Education do Brasil, 2018.
 
 FIGUEIREDO, H. R. \textbf{Implementação de Banco de Dados}: material da disciplina. Santa Maria: Universidade Franciscana, 2026. Disponível em: \url{https://github.com/Herysson/Implementacao-de-Banco-de-Dados}. Acesso em: 5 dez. 2026.
 
 ORACLE. \textbf{MySQL 8.4 Reference Manual}. Austin: Oracle Corporation, 2024. Disponível em: \url{https://dev.mysql.com/doc/refman/8.4/en/}. Acesso em: 5 dez. 2026.
 
-SILBERSCHATZ, A.; KORTH, H. F.; SUDARSHAN, S. \textbf{Sistema de banco de dados}. 7. ed. Rio de Janeiro: LTC, 2020.
-\endgroup
+SILBERSCHATZ, A.; KORTH, H. F.; SUDARSHAN, S. \textbf{Sistema de banco de dados}. 7. ed. Rio de Janeiro: LTC, 2020.\par}
 
 \end{document}

@@ -26,7 +26,7 @@ Cada slide tem o roteiro de fala nas notas do apresentador.
 
 ## Demonstração ao vivo (opcional, cerca de 30 s, no slide 6)
 
-Com os scripts 00 a 04 já executados, rode no Workbench:
+Com o script `melhorias_museu_treze_de_maio.sql` já executado, rode no Workbench:
 
 ```sql
 INSERT INTO usuario (ativo, email, nome, senha, sobrenome, tipo)
