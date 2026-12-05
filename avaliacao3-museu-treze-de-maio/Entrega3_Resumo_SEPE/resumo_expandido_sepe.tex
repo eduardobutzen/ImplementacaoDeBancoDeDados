@@ -1,0 +1,148 @@
+% =====================================================================
+% XXX SEPE 2026 — Resumo Expandido (Universidade Franciscana)
+% Formatação conforme o modelo oficial "XXX_SEPE_2026_Resumo_Expandido"
+% (Normas para Publicação > Resumo, no site do evento).
+%
+% COMO USAR NO OVERLEAF
+%   1. New Project > Blank Project.
+%   2. Envie (Upload) a imagem sepe_cabecalho.png para o projeto.
+%   3. Apague o conteúdo de main.tex e cole este arquivo inteiro.
+%   4. Compilador: pdfLaTeX (padrão).
+%
+% Normas aplicadas:
+%   * cabeçalho com o banner do XXX SEPE em todas as páginas (como no modelo)
+%   * Times New Roman 12, espaçamento simples, texto justificado
+%   * margens: superior 2 cm; inferior, esquerda e direita 2,5 cm
+%   * título em negrito e centralizado (máximo de 150 caracteres)
+%   * seções INTRODUÇÃO, METODOLOGIA, RESULTADOS E DISCUSSÃO e CONCLUSÕES
+%     em negrito e maiúsculas; parágrafos sem recuo, como no modelo
+%   * sem notas de rodapé, figuras, gráficos, tabelas ou quadros
+%   * limites de caracteres (com espaços) indicados em cada seção
+%   * 3 a 5 palavras-chave em ordem alfabética, ausentes do título
+%   * até 10 referências (ABNT NBR 6023), citações NBR 10520
+%   * resumo expandido com 2 a 3 páginas
+%
+% ANTES DE ENTREGAR: preencha os campos entre colchetes [ ... ] (dados
+% do(a) colega e ORCIDs) e revise a declaração de uso de IA.
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{mathptmx}                       % fonte Times
+\usepackage{graphicx}
+\usepackage[top=2cm,bottom=2.5cm,left=2.5cm,right=2.5cm,
+            includehead,headheight=2.55cm,headsep=0.5cm]{geometry}
+\PassOptionsToPackage{hyphens}{url}         % permite quebrar URLs nos hífens
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}                             % URLs também em Times
+
+% cabeçalho: banner do evento centralizado em todas as páginas
+\makeatletter
+\def\ps@sepe{%
+  \def\@oddhead{\hfil\includegraphics[width=14.2cm]{sepe_cabecalho.png}\hfil}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+% títulos de seção: Times 12, negrito, sem numeração
+\renewcommand\section{\@startsection{section}{1}{0pt}{12pt}{6pt}{\normalfont\normalsize\bfseries}}
+\makeatother
+\pagestyle{sepe}
+
+% parágrafos sem recuo e com espaço entre eles, como no modelo
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% 1. IDENTIFICAÇÃO
+% Título: máximo de 150 caracteres com espaços (este tem 101)
+% ---------------------------------------------------------------------
+\begin{center}
+\textbf{Melhorias de integridade, segurança e consistência no banco de dados do acervo do Museu Treze de Maio}
+
+\vspace{12pt}
+
+Eduardo Butzen$^{1}$, [Nome Completo do(a) Colega]$^{2}$, Herysson Rodrigues Figueiredo$^{3}$
+\end{center}
+
+{\small
+$^{1}$Universidade Franciscana (UFN), Curso de Ciência da Computação, Santa Maria, RS, Brasil. E-mail: eduardo.butzen@ufn.edu.br. ORCID: [0000-0000-0000-0000]\\
+$^{2}$Universidade Franciscana (UFN), Curso de [Nome do Curso], Santa Maria, RS, Brasil. E-mail: [e-mail@ufn.edu.br]. ORCID: [0000-0000-0000-0000]\\
+$^{3}$Universidade Franciscana (UFN), Área de Ciências Tecnológicas, Santa Maria, RS, Brasil. E-mail: herysson.figueiredo@ufn.edu.br. ORCID: [0000-0000-0000-0000]
+}
+
+% ---------------------------------------------------------------------
+% 2. ESTRUTURA
+% INTRODUÇÃO — 500 a 1.000 caracteres com espaços
+% ---------------------------------------------------------------------
+\section*{INTRODUÇÃO}
+% <INTRODUCAO>
+O Museu Treze de Maio, em Santa Maria/RS, dedicado à memória da população negra local, utiliza um sistema web para catalogar seu acervo de livros, revistas e jornais, cujos dados são armazenados em um banco MySQL gerado pelo framework Hibernate. Nesse modelo, as regras de negócio são verificadas apenas pela aplicação, de modo que inserções diretas, importações ou falhas parciais podem gravar dados inconsistentes e comprometer a confiabilidade das informações sobre o patrimônio. Segundo Elmasri e Navathe (2018), restrições declaradas no próprio esquema são a forma mais segura de garantir a integridade, pois independem dos programas que acessam o banco. Este trabalho, desenvolvido como atividade extensionista da disciplina de Implementação de Banco de Dados, teve como objetivo analisar o banco do sistema e implementar e validar quatro melhorias simples de integridade, rastreabilidade, consistência e segurança.
+% </INTRODUCAO>
+
+% ---------------------------------------------------------------------
+% METODOLOGIA — 500 a 1.000 caracteres com espaços
+% ---------------------------------------------------------------------
+\section*{METODOLOGIA}
+% <METODOLOGIA>
+O trabalho seguiu três etapas. Na primeira, o banco foi recriado em uma cópia local (MySQL 8.4) com os scripts de criação e carga fornecidos, contendo 1.000 itens, e analisado por meio de consultas ao catálogo do SGBD e aos dados, em comparação com o dicionário de dados do sistema. Na segunda, foram escolhidas quatro melhorias de baixo impacto para a aplicação, cada uma ligada a um conteúdo da disciplina (FIGUEIREDO, 2026). Na terceira, cada melhoria foi implementada em um script SQL dividido em situação anterior, implementação e situação posterior. Para tornar os testes reproduzíveis, criou-se uma procedure auxiliar que executa cada comando de teste em uma transação, registra se ele foi aceito ou rejeitado e desfaz a operação. As permissões foram testadas com uma conexão do próprio usuário restrito.
+% </METODOLOGIA>
+
+% ---------------------------------------------------------------------
+% RESULTADOS E DISCUSSÃO — 3.000 a 4.000 caracteres com espaços
+% ---------------------------------------------------------------------
+\section*{RESULTADOS E DISCUSSÃO}
+% <RESULTADOS>
+A análise mostrou que o banco possuía apenas chaves primárias, estrangeiras e de unicidade, sem restrições de verificação, triggers, views ou procedures; que as duas tabelas associativas, que ligam itens a assuntos e a colaboradores, não tinham chave primária; que 499 itens tinham notas internas legíveis por qualquer usuário com acesso à tabela; e que o servidor possuía apenas o usuário administrador.
+
+A primeira melhoria tratou da integridade. Foram criadas chaves primárias compostas nas tabelas associativas e três restrições CHECK, que limitam o status do item aos valores Ativo, Inativo e Restauração, o mês da revista ao intervalo de 1 a 12 e a senha ao formato de hash BCrypt, impedindo o armazenamento em texto puro. Ao criar cada restrição, o MySQL verificou as linhas já existentes, o que confirmou que os dados atuais respeitavam as regras. Os quatro comandos inválidos testados (vínculo duplicado, status inexistente, mês 13 e senha sem criptografia) eram aceitos e passaram a ser rejeitados, enquanto o cadastro de um usuário com senha criptografada continuou aceito, o que indica que a aplicação não é afetada. Esse recurso só é aplicado pelo MySQL a partir da versão 8.0.16 (ORACLE, 2024).
+
+A segunda melhoria criou uma tabela de histórico e um trigger executado após cada atualização de item, que registra o status e a localização anteriores e novos, o usuário e a data e hora sempre que um desses campos muda. Antes, ao enviar uma peça para restauração, sua localização anterior era perdida; depois, a ida e o retorno da peça ficaram registrados. Constatou-se que o MySQL dispara o trigger mesmo quando o comando regrava valores iguais, como faz o Hibernate, o que justificou comparar os valores antigo e novo antes de gravar; assim, uma atualização sem mudança real não gerou registro.
+
+A terceira melhoria criou uma procedure que cadastra um livro em três tabelas, com os dados gerais, os dados do livro e o autor, dentro de uma transação. Sem transação, uma falha no terceiro passo, causada por um colaborador inexistente, deixou o livro gravado sem autor; com a procedure, a mesma falha acionou o tratador de erros, que desfez os passos anteriores, conforme a propriedade de atomicidade (SILBERSCHATZ; KORTH; SUDARSHAN, 2020). No MySQL, diferentemente do SQL Server estudado em aula, esse tratamento é feito por um handler declarado na procedure, que executa o ROLLBACK e devolve o erro original. Um cadastro válido gravou corretamente as três tabelas.
+
+A quarta melhoria criou uma view de catálogo público, que exibe apenas os 849 itens com status Ativo, sem a localização física e com as notas somente quando marcadas como públicas, e um usuário com permissão exclusiva de consulta a essa view. A view também reúne em uma única consulta o código e o ano de publicação, que ficam em tabelas diferentes para livros, revistas e jornais. Conectado com esse usuário, o catálogo foi consultado normalmente, enquanto as tentativas de ler a tabela de itens, ler a tabela de usuários e alterar dados foram negadas pelo SGBD. No total, os 12 casos de teste apresentaram o resultado esperado. Como limitação, o histórico identifica a conta de banco que fez a alteração, e não a pessoa conectada à aplicação.
+% </RESULTADOS>
+
+% ---------------------------------------------------------------------
+% CONCLUSÕES — 500 a 1.000 caracteres com espaços
+% ---------------------------------------------------------------------
+\section*{CONCLUSÕES}
+% <CONCLUSOES>
+As quatro melhorias, simples e de baixo impacto, transferiram para o banco de dados regras que antes dependiam apenas da aplicação, tornando o acervo do Museu Treze de Maio mais íntegro, rastreável e seguro sem exigir alterações no sistema existente. Os testes de antes e depois demonstraram que valores inválidos, cadastros incompletos e acessos indevidos passaram a ser bloqueados, enquanto as operações legítimas continuaram funcionando. Como trabalhos futuros, recomendam-se registrar no histórico o usuário conectado à aplicação, criar perfis de acesso também para a equipe do museu e estender as restrições a outras regras do dicionário de dados.
+% </CONCLUSOES>
+
+\section*{Palavras-chave}
+MySQL, Patrimônio cultural, Stored procedures, Transações, Triggers.
+
+\section*{Eixo Temático}
+Tecnologia, Inovação e Desenvolvimento Sustentável (TIDS).
+
+% ---------------------------------------------------------------------
+% 3. ELEMENTOS PÓS-TEXTUAIS
+% ---------------------------------------------------------------------
+\section*{AGRADECIMENTOS}
+% opcional — até 50 palavras
+Ao Museu Treze de Maio, pela parceria que permitiu aplicar os conteúdos da disciplina a um sistema real de preservação da memória.
+
+\section*{DECLARAÇÃO DE USO DE IA}
+% até 50 palavras — revise para refletir exatamente como a IA foi usada
+Foi utilizado o assistente Claude (Anthropic), modelo Claude Opus 5.5, para apoiar a elaboração e a revisão dos scripts SQL, dos testes e do texto. Os autores executaram os scripts, conferiram os resultados e revisaram integralmente o conteúdo, assumindo a responsabilidade por ele.
+
+\section*{REFERÊNCIAS}
+% ABNT NBR 6023 — somente obras citadas (máximo de 10)
+\begingroup
+\raggedright
+
+ELMASRI, R.; NAVATHE, S. B. \textbf{Sistemas de banco de dados}. 7. ed. São Paulo: Pearson Education do Brasil, 2018.
+
+FIGUEIREDO, H. R. \textbf{Implementação de Banco de Dados}: material da disciplina. Santa Maria: Universidade Franciscana, 2026. Disponível em: \url{https://github.com/Herysson/Implementacao-de-Banco-de-Dados}. Acesso em: 5 dez. 2026.
+
+ORACLE. \textbf{MySQL 8.4 Reference Manual}. Austin: Oracle Corporation, 2024. Disponível em: \url{https://dev.mysql.com/doc/refman/8.4/en/}. Acesso em: 5 dez. 2026.
+
+SILBERSCHATZ, A.; KORTH, H. F.; SUDARSHAN, S. \textbf{Sistema de banco de dados}. 7. ed. Rio de Janeiro: LTC, 2020.
+\endgroup
+
+\end{document}
